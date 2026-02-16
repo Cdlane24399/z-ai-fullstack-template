@@ -13,7 +13,7 @@ pids=""
 cleanup() {
     echo ""
     echo "🛑 Shutting down all services..."
-    
+
     # Send SIGTERM signal to all subprocesses
     for pid in $pids; do
         if kill -0 "$pid" 2>/dev/null; then
@@ -22,7 +22,7 @@ cleanup() {
             kill -TERM "$pid" 2>/dev/null
         fi
     done
-    
+
     # Wait for all processes to exit (max 5 seconds)
     sleep 1
     for pid in $pids; do
@@ -40,7 +40,7 @@ cleanup() {
             fi
         fi
     done
-    
+
     echo "✅ All services shut down"
     exit 0
 }
@@ -64,17 +64,17 @@ fi
 if [ -f "./next-service-dist/server.js" ]; then
     echo "🚀 Starting Next.js server..."
     cd next-service-dist/ || exit 1
-    
+
     # Set environment variables
     export NODE_ENV=production
     export PORT=${PORT:-3000}
     export HOSTNAME=${HOSTNAME:-0.0.0.0}
-    
+
     # Start Next.js in background
     bun server.js &
     NEXT_PID=$!
     pids="$NEXT_PID"
-    
+
     # Wait briefly to check if process started successfully
     sleep 1
     if ! kill -0 "$NEXT_PID" 2>/dev/null; then
@@ -83,7 +83,7 @@ if [ -f "./next-service-dist/server.js" ]; then
     else
         echo "✅ Next.js server started (PID: $NEXT_PID, Port: $PORT)"
     fi
-    
+
     cd ../
 else
     echo "⚠️  Next.js server file not found: ./next-service-dist/server.js"
@@ -92,12 +92,12 @@ fi
 # Start mini-services
 if [ -f "./mini-services-start.sh" ]; then
     echo "🚀 Starting mini-services..."
-    
+
     # Run startup script (executed from root, script handles mini-services-dist directory internally)
     sh ./mini-services-start.sh &
     MINI_PID=$!
     pids="$pids $MINI_PID"
-    
+
     # Wait briefly to check if process started successfully
     sleep 1
     if ! kill -0 "$MINI_PID" 2>/dev/null; then

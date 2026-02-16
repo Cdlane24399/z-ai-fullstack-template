@@ -16,21 +16,25 @@ Thank you for your interest in improving this template!
 ## 📋 Guidelines
 
 ### Commit Messages
+
 - Use clear, descriptive commit messages
 - Start with a verb: `Add`, `Update`, `Fix`, `Remove`, etc.
 - Keep the first line under 50 characters
 
 ### Code Style
+
 - Follow the existing code style
 - Run `bun run lint` before committing
 - Ensure TypeScript types are properly defined
 
 ### Adding New Dependencies
+
 - Only add dependencies that provide significant value
 - Prefer lightweight alternatives when possible
 - Update the README if you add new major features
 
 ### Testing
+
 - Test your changes thoroughly
 - Ensure `bun run build` completes successfully
 - Test in both development and production modes
@@ -38,6 +42,7 @@ Thank you for your interest in improving this template!
 ## 🐛 Reporting Issues
 
 When reporting issues, please include:
+
 - Clear description of the problem
 - Steps to reproduce
 - Expected vs actual behavior
@@ -46,6 +51,7 @@ When reporting issues, please include:
 ## 💡 Suggesting Features
 
 We welcome feature suggestions! Please:
+
 - Check if the feature already exists or is planned
 - Explain the use case for the feature
 - Consider if it fits the template's scope

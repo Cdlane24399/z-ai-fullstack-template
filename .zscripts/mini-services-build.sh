@@ -6,26 +6,26 @@ DIST_DIR="/tmp/build_fullstack_$BUILD_ID/mini-services-dist"
 
 main() {
     echo "🚀 Starting batch build..."
-    
+
     # Check if rootdir exists
     if [ ! -d "$ROOT_DIR" ]; then
         echo "ℹ️  Directory $ROOT_DIR does not exist, skipping build"
         return
     fi
-    
+
     # Create output directory (if it doesn't exist)
     mkdir -p "$DIST_DIR"
-    
+
     # Statistics variables
     success_count=0
     fail_count=0
-    
+
     # Iterate through all folders in mini-services directory
     for dir in "$ROOT_DIR"/*; do
         # Check if it's a directory and contains package.json
         if [ -d "$dir" ] && [ -f "$dir/package.json" ]; then
             project_name=$(basename "$dir")
-            
+
             # Intelligently find entry file (by priority)
             entry_path=""
             for entry in "src/index.ts" "index.ts" "src/index.js" "index.js"; do
@@ -34,18 +34,18 @@ main() {
                     break
                 fi
             done
-            
+
             if [ -z "$entry_path" ]; then
                 echo "⚠️  Skipping $project_name: Entry file not found (index.ts/js)"
                 continue
             fi
-            
+
             echo ""
             echo "📦 Building: $project_name..."
-            
+
             # Build using bun build CLI
             output_file="$DIST_DIR/mini-service-$project_name.js"
-            
+
             if bun build "$entry_path" \
                 --outfile "$output_file" \
                 --target bun \
@@ -58,12 +58,12 @@ main() {
             fi
         fi
     done
-    
+
     if [ -f ./.zscripts/mini-services-start.sh ]; then
         cp ./.zscripts/mini-services-start.sh "$DIST_DIR/mini-services-start.sh"
         chmod +x "$DIST_DIR/mini-services-start.sh"
     fi
-    
+
     echo ""
     echo "🎉 All tasks complete!"
     if [ $success_count -gt 0 ] || [ $fail_count -gt 0 ]; then

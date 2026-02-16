@@ -10,7 +10,7 @@ pids=""
 cleanup() {
     echo ""
     echo "🛑 Shutting down all services..."
-    
+
     # Send SIGTERM signal to all subprocesses
     for pid in $pids; do
         if kill -0 "$pid" 2>/dev/null; then
@@ -19,7 +19,7 @@ cleanup() {
             kill -TERM "$pid" 2>/dev/null
         fi
     done
-    
+
     # Wait for all processes to exit (max 5 seconds)
     sleep 1
     for pid in $pids; do
@@ -37,19 +37,19 @@ cleanup() {
             fi
         fi
     done
-    
+
     echo "✅ All services shut down"
 }
 
 main() {
     echo "🚀 Starting all mini services..."
-    
+
     # Check if dist directory exists
     if [ ! -d "$DIST_DIR" ]; then
         echo "ℹ️  Directory $DIST_DIR does not exist"
         return
     fi
-    
+
     # Find all mini-service-*.js files
     service_files=""
     for file in "$DIST_DIR"/mini-service-*.js; do
@@ -61,26 +61,26 @@ main() {
             fi
         fi
     done
-    
+
     # Count service files
     service_count=0
     for file in $service_files; do
         service_count=$((service_count + 1))
     done
-    
+
     if [ $service_count -eq 0 ]; then
         echo "ℹ️  No mini service files found"
         return
     fi
-    
+
     echo "📦 Found $service_count services, starting..."
     echo ""
-    
+
     # Start each service
     for file in $service_files; do
         service_name=$(basename "$file" .js | sed 's/mini-service-//')
         echo "▶️  Starting service: $service_name..."
-        
+
         # Run service using bun (in background)
         bun "$file" &
         pid=$!
@@ -89,7 +89,7 @@ main() {
         else
             pids="$pids $pid"
         fi
-        
+
         # Wait briefly to check if process started successfully
         sleep 0.5
         if ! kill -0 "$pid" 2>/dev/null; then
@@ -100,7 +100,7 @@ main() {
             echo "✅ $service_name started (PID: $pid)"
         fi
     done
-    
+
     # Count running services
     running_count=0
     for pid in $pids; do
@@ -108,13 +108,13 @@ main() {
             running_count=$((running_count + 1))
         fi
     done
-    
+
     echo ""
     echo "🎉 All services started! $running_count services running"
     echo ""
     echo "💡 Press Ctrl+C to stop all services"
     echo ""
-    
+
     # Wait for all background processes
     wait
 }

@@ -5,18 +5,18 @@ ROOT_DIR="/home/z/my-project/mini-services"
 
 main() {
     echo "🚀 Starting batch dependency installation..."
-    
+
     # Check if rootdir exists
     if [ ! -d "$ROOT_DIR" ]; then
         echo "ℹ️  Directory $ROOT_DIR does not exist, skipping installation"
         return
     fi
-    
+
     # Statistics variables
     success_count=0
     fail_count=0
     failed_projects=""
-    
+
     # Iterate through all folders in mini-services directory
     for dir in "$ROOT_DIR"/*; do
         # Check if it's a directory and contains package.json
@@ -24,7 +24,7 @@ main() {
             project_name=$(basename "$dir")
             echo ""
             echo "📦 Installing dependencies: $project_name..."
-            
+
             # Enter project directory and run bun install
             if (cd "$dir" && bun install); then
                 echo "✅ $project_name dependencies installed successfully"
@@ -40,7 +40,7 @@ main() {
             fi
         fi
     done
-    
+
     # Summary results
     echo ""
     echo "=================================================="
